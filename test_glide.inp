@@ -1,0 +1,6 @@
+JOBNAME test_grid
+RECEP_FILE D:\NIUBI666\tutorials\glide_extracted\1fjs_prep_recep.mae.gz
+GRID_CENTER_ASL protein and not (element H)
+INNERBOX 10, 10, 10
+OUTERBOX 20.0, 20.0, 20.0
+GRIDFILE G:\AIDD-advanced\test_output\test_grid.zip

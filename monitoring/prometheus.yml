@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'preprocess'
+    static_configs:
+      - targets: ['preprocess:8001']
+        labels:
+          service: 'preprocess'
+
+  - job_name: 'inference'
+    static_configs:
+      - targets: ['inference:8002']
+        labels:
+          service: 'inference'
+
+  - job_name: 'generation'
+    static_configs:
+      - targets: ['generation:8003']
+        labels:
+          service: 'generation'
+
+  - job_name: 'orchestration'
+    static_configs:
+      - targets: ['orchestration:8004']
+        labels:
+          service: 'orchestration'

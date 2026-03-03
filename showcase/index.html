@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDD-Advanced | AI驱动药物发现平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <span>AIDD-Advanced</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#features">功能</a></li>
+                <li><a href="#architecture">架构</a></li>
+                <li><a href="#workflow">流程</a></li>
+                <li><a href="#tech">技术栈</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <a href="http://localhost:8004" target="_blank" class="btn-primary">启动平台</a>
+        </div>
+    </nav>
+
+    <!-- 主页横幅 -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="molecule-animation">
+                <div class="atom atom-1"></div>
+                <div class="atom atom-2"></div>
+                <div class="atom atom-3"></div>
+                <div class="bond bond-1"></div>
+                <div class="bond bond-2"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="badge">
+                <i class="fas fa-rocket"></i>
+                <span>AI-Powered Drug Discovery</span>
+            </div>
+            <h1>
+                <span class="gradient-text">AI驱动药物发现平台</span>
+                <br>
+                从基因到药物的端到端智能设计
+            </h1>
+            <p class="hero-desc">
+                整合 AlphaFold、Diffusion模型、Schrodinger 等先进技术，
+                实现精准医疗场景下的个性化药物设计
+            </p>
+            <div class="hero-buttons">
+                <a href="http://localhost:8004" target="_blank" class="btn-primary btn-large">
+                    <i class="fas fa-play"></i>
+                    立即体验
+                </a>
+                <a href="#features" class="btn-secondary btn-large">
+                    <i class="fas fa-info-circle"></i>
+                    了解更多
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">支持基因</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">种子药物</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">核心模块</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">核心功能</span>
+                <h2>强大的药物发现能力</h2>
+                <p>整合多种先进AI模型和生物计算工具，提供完整的药物设计解决方案</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3>基因分析</h3>
+                    <p>AlphaGenome集成，DNA序列功能预测，致病区域识别，突变分析</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> UniProt/Ensembl API</li>
+                        <li><i class="fas fa-check"></i> 致病突变数据库</li>
+                        <li><i class="fas fa-check"></i> 靶点选择</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>蛋白质结构</h3>
+                    <p>AlphaFold DB结构获取，本地AlphaFold3预测突变蛋白结构</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 高精度结构预测</li>
+                        <li><i class="fas fa-check"></i> 结合位点识别</li>
+                        <li><i class="fas fa-check"></i> 口袋中心计算</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>药物生成</h3>
+                    <p>Diffusion模型分子生成，SMILES Transformer，规则引擎</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 从头分子设计</li>
+                        <li><i class="fas fa-check"></i> 生物电子等排体</li>
+                        <li><i class="fas fa-check"></i> R-基团扫描</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>ADMET预测</h3>
+                    <p>完整的药物性质计算，Lipinski五规则，毒性风险评估</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> QED类药性</li>
+                        <li><i class="fas fa-check"></i> hERG心脏毒性</li>
+                        <li><i class="fas fa-check"></i> PAINS警示结构</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>分子对接</h3>
+                    <p>Schrodinger Glide工业级对接，AutoDock Vina开源对接</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 高精度对接评分</li>
+                        <li><i class="fas fa-check"></i> 结合模式分析</li>
+                        <li><i class="fas fa-check"></i> 构象生成</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>迭代优化</h3>
+                    <p>遗传算法多目标优化，持续改进直到满足设计目标</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 多维度评分</li>
+                        <li><i class="fas fa-check"></i> 自动迭代</li>
+                        <li><i class="fas fa-check"></i> 帕累托最优</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统架构 -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">系统架构</span>
+                <h2>微服务架构设计</h2>
+                <p>模块化设计，易于扩展和维护</p>
+            </div>
+            <div class="arch-diagram">
+                <div class="arch-layer">
+                    <div class="layer-title">前端层</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box frontend">React + Ant Design</div>
+                    </div>
+                </div>
+                <div class="arch-arrow"><i class="fas fa-chevron-down"></i></div>
+                <div class="arch-layer">
+                    <div class="layer-title">API网关层</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box gateway">FastAPI (Port 8004)</div>
+                    </div>
+                </div>
+                <div class="arch-arrow"><i class="fas fa-chevron-down"></i></div>
+                <div class="arch-layer">
+                    <div class="layer-title">微服务层</div>
+                    <div class="layer-boxes services">
+                        <div class="arch-box service">AlphaGenome</div>
+                        <div class="arch-box service">AlphaFold</div>
+                        <div class="arch-box service">DrugEngine</div>
+                        <div class="arch-box service">Schrodinger</div>
+                        <div class="arch-box service">PrecisionMed</div>
+                        <div class="arch-box service">Orchestration</div>
+                    </div>
+                </div>
+                <div class="arch-arrow"><i class="fas fa-chevron-down"></i></div>
+                <div class="arch-layer">
+                    <div class="layer-title">核心计算层</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box compute">Diffusion Model</div>
+                        <div class="arch-box compute">RDKit</div>
+                        <div class="arch-box compute">PyTorch</div>
+                    </div>
+                </div>
+                <div class="arch-arrow"><i class="fas fa-chevron-down"></i></div>
+                <div class="arch-layer">
+                    <div class="layer-title">外部服务</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box external">AlphaFold DB</div>
+                        <div class="arch-box external">UniProt</div>
+                        <div class="arch-box external">Ensembl</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作流程 -->
+    <section id="workflow" class="workflow">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">工作流程</span>
+                <h2>端到端药物设计流程</h2>
+                <p>从基因输入到候选药物输出的完整自动化流程</p>
+            </div>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-dna"></i></div>
+                        <h3>基因输入</h3>
+                        <p>输入目标基因名称(如EGFR、KRAS)或DNA序列</p>
+                    </div>
+                </div>
+                <div class="workflow-connector">
+                    <div class="connector-line"></div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-search"></i></div>
+                        <h3>基因分析</h3>
+                        <p>AlphaGenome分析序列，识别致病区域和靶点</p>
+                    </div>
+                </div>
+                <div class="workflow-connector">
+                    <div class="connector-line"></div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-cube"></i></div>
+                        <h3>结构预测</h3>
+                        <p>AlphaFold获取蛋白质3D结构，预测结合位点</p>
+                    </div>
+                </div>
+                <div class="workflow-connector">
+                    <div class="connector-line"></div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-pills"></i></div>
+                        <h3>药物生成</h3>
+                        <p>Diffusion模型生成候选分子，规则引擎优化</p>
+                    </div>
+                </div>
+                <div class="workflow-connector">
+                    <div class="connector-line"></div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>对接评估</h3>
+                        <p>Glide/VINA分子对接，ADMET性质计算</p>
+                    </div>
+                </div>
+                <div class="workflow-connector">
+                    <div class="connector-line"></div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">06</div>
+                    <div class="step-content">
+                        <div class="step-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>候选输出</h3>
+                        <p>输出Top-10候选药物，含完整ADMET报告</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section id="tech" class="tech-stack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">技术栈</span>
+                <h2>先进技术集成</h2>
+                <p>整合最前沿的AI和生物计算技术</p>
+            </div>
+            <div class="tech-categories">
+                <div class="tech-category">
+                    <h3><i class="fas fa-server"></i> 后端技术</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <img src="https://fastapi.tiangolo.com/img/logo-margin/logo-teal.png" alt="FastAPI">
+                            <span>FastAPI</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fab fa-python"></i>
+                            <span>Python 3.9+</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-fire"></i>
+                            <span>PyTorch</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-atom"></i>
+                            <span>RDKit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3><i class="fas fa-laptop-code"></i> 前端技术</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fab fa-react"></i>
+                            <span>React 18</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fab fa-js"></i>
+                            <span>TypeScript</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-ant-design"></i>
+                            <span>Ant Design</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-bolt"></i>
+                            <span>Vite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3><i class="fas fa-flask"></i> 生物计算</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fas fa-dna"></i>
+                            <span>AlphaFold</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-cube"></i>
+                            <span>Schrodinger</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-vial"></i>
+                            <span>AutoDock Vina</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>UniProt API</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3><i class="fas fa-cloud"></i> 部署技术</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <i class="fab fa-docker"></i>
+                            <span>Docker</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-server"></i>
+                            <span>Nginx</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-chart-area"></i>
+                            <span>Prometheus</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-globe"></i>
+                            <span>Natapp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 支持的基因 -->
+    <section class="genes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">支持基因</span>
+                <h2>肿瘤相关基因覆盖</h2>
+                <p>覆盖主要肿瘤驱动基因，支持精准医疗应用</p>
+            </div>
+            <div class="genes-grid">
+                <div class="gene-card">
+                    <div class="gene-name">EGFR</div>
+                    <div class="gene-desc">表皮生长因子受体</div>
+                    <div class="gene-disease">肺癌、胶质母细胞瘤</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">KRAS</div>
+                    <div class="gene-desc">GTPase KRas</div>
+                    <div class="gene-disease">胰腺癌、结直肠癌</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">ALK</div>
+                    <div class="gene-desc">间变性淋巴瘤激酶</div>
+                    <div class="gene-disease">非小细胞肺癌</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">BRAF</div>
+                    <div class="gene-desc">丝氨酸/苏氨酸激酶</div>
+                    <div class="gene-disease">黑色素瘤</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">TP53</div>
+                    <div class="gene-desc">肿瘤蛋白p53</div>
+                    <div class="gene-disease">多种癌症</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">BRCA1</div>
+                    <div class="gene-desc">乳腺癌易感蛋白1</div>
+                    <div class="gene-disease">乳腺癌、卵巢癌</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">MET</div>
+                    <div class="gene-desc">肝细胞生长因子受体</div>
+                    <div class="gene-disease">肺癌、肝癌</div>
+                </div>
+                <div class="gene-card">
+                    <div class="gene-name">HER2</div>
+                    <div class="gene-desc">人表皮生长因子受体2</div>
+                    <div class="gene-disease">乳腺癌、胃癌</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>开始您的药物发现之旅</h2>
+                <p>立即体验AI驱动的智能药物设计平台</p>
+                <div class="cta-buttons">
+                    <a href="http://localhost:8004" target="_blank" class="btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        启动平台
+                    </a>
+                    <a href="http://localhost:8004/docs" target="_blank" class="btn-secondary btn-large">
+                        <i class="fas fa-book"></i>
+                        API文档
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-dna"></i>
+                        <span>AIDD-Advanced</span>
+                    </div>
+                    <p>AI驱动药物发现平台<br>从基因到药物的端到端智能设计</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#features">功能特性</a></li>
+                        <li><a href="#architecture">系统架构</a></li>
+                        <li><a href="#workflow">工作流程</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>技术文档</h4>
+                    <ul>
+                        <li><a href="http://localhost:8004/docs" target="_blank">API文档</a></li>
+                        <li><a href="../PROJECT_GUIDE.md" target="_blank">项目指南</a></li>
+                        <li><a href="../docs/Schrodinger_Glide_API使用指南.md" target="_blank">Glide API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@aidd-platform.com</li>
+                        <li><i class="fab fa-github"></i> GitHub</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIDD-Advanced. All rights reserved. Made with <i class="fas fa-heart"></i> by AIDD Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

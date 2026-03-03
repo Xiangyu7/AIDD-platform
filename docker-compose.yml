@@ -1,0 +1,117 @@
+version: '3.8'
+
+services:
+  preprocess:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: aidd-preprocess
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    networks:
+      - aidd-network
+    restart: unless-stopped
+
+  inference:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: aidd-inference
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./models:/app/models
+    networks:
+      - aidd-network
+    restart: unless-stopped
+
+  generation:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: aidd-generation
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - aidd-network
+    restart: unless-stopped
+
+  orchestration:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: aidd-orchestration
+    ports:
+      - "8004:8004"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PREPROCESS_URL=http://preprocess:8001
+      - INFERENCE_URL=http://inference:8002
+      - GENERATION_URL=http://generation:8003
+    volumes:
+      - ./output:/app/output
+    networks:
+      - aidd-network
+    depends_on:
+      - preprocess
+      - inference
+      - generation
+    restart: unless-stopped
+
+  webapp:
+    build:
+      context: .
+      dockerfile: webapp/Dockerfile
+    container_name: aidd-webapp
+    ports:
+      - "3000:80"
+    networks:
+      - aidd-network
+    depends_on:
+      - orchestration
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: aidd-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    networks:
+      - aidd-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: aidd-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - grafana-data:/var/lib/grafana
+    networks:
+      - aidd-network
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  aidd-network:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

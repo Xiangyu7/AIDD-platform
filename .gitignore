@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Output / generated data
+output/
+test_output/
+
+# Backups
+backup_*/
+
+# Natapp (contains authtoken)
+natapp.exe
+natapp_config.ini
+natapp/config.ini
+
+# Claude
+.claude/
+
+# Garbled filenames (encoding issues)
+瀛樺偍
+閫夋嫨

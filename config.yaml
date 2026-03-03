@@ -1,0 +1,13 @@
+evaluation:
+  top_n: 10
+  weights:
+    absorption: 0.1
+    affinity: 0.7
+    solubility: 0.1
+    toxicity: -0.3
+generation:
+  num_samples: 50
+paths:
+  ligand_sdf: ./data/Drug/Colchicine.sdf
+  output_dir: ./output
+  protein_pdb: ./data/PDB/4.pdb
